@@ -1,5 +1,5 @@
 {
-  "name": "opencarousel",
+  "name": "mute-the-volume",
   "version": "0.1.0",
   "description": "Open-source MCP server + live editor that lets AI agents build TikTok slideshows and Instagram carousels",
   "scripts": {
@@ -46,10 +46,10 @@
   },
   "type": "module",
   "bin": {
-    "opencarousel": "dist/stdio.js"
+    "mute-the-volume": "dist/stdio.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jacknemdigital/opencarousel"
+    "url": "https://github.com/jacknemdigital/mute-the-volume"
   }
 }

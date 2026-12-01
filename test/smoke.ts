@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
-process.env.OPENCAROUSEL_DATA = mkdtempSync(join(tmpdir(), "opencarousel-"));
+process.env.MUTE_DATA = mkdtempSync(join(tmpdir(), "mute-the-volume-"));
 process.env.PORT = "3999";
 
 const { Client } = await import("@modelcontextprotocol/sdk/client/index.js");

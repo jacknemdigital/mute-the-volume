@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-process.env.OPENCAROUSEL_DATA ??= mkdtempSync(join(tmpdir(), "oc-demo-"));
+process.env.MUTE_DATA ??= mkdtempSync(join(tmpdir(), "oc-demo-"));
 const { searchImages } = await import("../src/images.js");
 const { createSlideshow, renderSlides } = await import("../src/service.js");
 

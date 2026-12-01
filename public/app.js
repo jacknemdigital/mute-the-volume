@@ -390,8 +390,8 @@ $("#imgForm").addEventListener("submit", async (e) => {
 $("#btnConnect").addEventListener("click", async () => {
   const { mcp_url } = await api("/api/info");
   $("#mcpUrl").textContent = mcp_url;
-  $("#snipClaudeCode").textContent = `claude mcp add --transport http opencarousel ${mcp_url}`;
-  $("#snipStdio").textContent = JSON.stringify({ mcpServers: { opencarousel: { command: "npx", args: ["tsx", "/path/to/opencarousel/src/stdio.ts"] } } }, null, 2);
+  $("#snipClaudeCode").textContent = `claude mcp add --transport http mute-the-volume ${mcp_url}`;
+  $("#snipStdio").textContent = JSON.stringify({ mcpServers: { mute-the-volume: { command: "npx", args: ["tsx", "/path/to/mute-the-volume/src/stdio.ts"] } } }, null, 2);
   $("#connect").showModal();
 });
 

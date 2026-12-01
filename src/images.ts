@@ -21,7 +21,7 @@ export interface ImageResult {
 }
 
 export type Orientation = "portrait" | "landscape" | "square" | "any";
-const UA = { "user-agent": "opencarousel (+https://github.com/)" };
+const UA = { "user-agent": "mute-the-volume (+https://github.com/)" };
 
 async function getJson(url: string, headers: Record<string, string> = {}) {
   const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(12_000) });

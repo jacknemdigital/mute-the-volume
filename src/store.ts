@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { Slideshow } from "./model.js";
 import { applyOps } from "./ops.js";
 
-export const DATA_DIR = process.env.OPENCAROUSEL_DATA ?? fileURLToPath(new URL("../data", import.meta.url));
+export const DATA_DIR = process.env.MUTE_DATA ?? fileURLToPath(new URL("../data", import.meta.url));
 const DIR = join(DATA_DIR, "slideshows");
 mkdirSync(DIR, { recursive: true });
 

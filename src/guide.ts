@@ -3,7 +3,7 @@ import { FONT_WEIGHTS } from "./fonts.js";
 import { TEXT_STYLES } from "./styles.js";
 import { TEMPLATES } from "./templates.js";
 
-export const EDITOR_GUIDE = `# OpenCarousel editor guide
+export const EDITOR_GUIDE = `# Mute the Volume editor guide
 
 ## Canvas
 ${Object.entries(FORMATS).map(([k, v]) => `- ${k}: ${v.width}x${v.height} (${v.label})`).join("\n")}

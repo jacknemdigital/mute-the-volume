@@ -12,7 +12,7 @@ import { addSearchResults, createPack, getPack, importFolder, importPinterest, l
 import { applyPack, setTextStyle } from "./service.js";
 import { TEXT_STYLES } from "./styles.js";
 
-export const PUBLIC_URL = () => process.env.OPENCAROUSEL_URL ?? `http://localhost:${process.env.PORT ?? 3333}`;
+export const PUBLIC_URL = () => process.env.MUTE_URL ?? `http://localhost:${process.env.PORT ?? 3333}`;
 
 const json = (value: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }] });
 const fail = (e: unknown) => ({ isError: true, content: [{ type: "text" as const, text: (e as Error).message }] });
@@ -46,10 +46,10 @@ function shapeResult(doc: Slideshow, touched: Set<string>, returns: string) {
 
 export function buildMcpServer(source = "agent"): McpServer {
   const server = new McpServer(
-    { name: "opencarousel", version: "0.1.0" },
+    { name: "mute-the-volume", version: "0.1.0" },
     {
       instructions:
-        "OpenCarousel builds TikTok slideshows and Instagram carousels. Call get_editor_guide once before your first edit. Build with create_slideshow + edit_slideshow; the user watches changes land live in their editor. Always render_slideshow to check your work, then export_slideshow and give the user the download link (a zip of JPEGs ready to post) plus a caption with hashtags.",
+        "Mute the Volume builds TikTok slideshows and Instagram carousels. Call get_editor_guide once before your first edit. Build with create_slideshow + edit_slideshow; the user watches changes land live in their editor. Always render_slideshow to check your work, then export_slideshow and give the user the download link (a zip of JPEGs ready to post) plus a caption with hashtags.",
     },
   );
 

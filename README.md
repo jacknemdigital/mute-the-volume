@@ -1,4 +1,4 @@
-# OpenCarousel
+# Mute the Volume
 
 An open-source MCP server and live editor that lets your AI agent (Claude, Claude Code, Cursor, Codex, ChatGPT…) build **TikTok slideshows (9:16)** and **Instagram carousels (4:5)** while you watch.
 
@@ -7,7 +7,7 @@ You describe the slideshow → the agent creates it from a template, edits it sl
 ## Quick start
 
 ```bash
-git clone https://github.com/jacknemdigital/opencarousel && cd opencarousel
+git clone https://github.com/jacknemdigital/mute-the-volume && cd mute-the-volume
 npm install
 npm run seed         # optional: starter image packs (no keys needed)
 npm start            # editor at http://localhost:3333, MCP at http://localhost:3333/mcp
@@ -17,25 +17,25 @@ Connect your agent:
 
 ```bash
 # Claude Code (HTTP)
-claude mcp add --transport http opencarousel http://localhost:3333/mcp
+claude mcp add --transport http mute-the-volume http://localhost:3333/mcp
 ```
 
 ```jsonc
 // Cursor / Codex / Claude Desktop / any stdio client
 {
   "mcpServers": {
-    "opencarousel": { "command": "npx", "args": ["tsx", "/abs/path/to/opencarousel/src/stdio.ts"] }
+    "mute-the-volume": { "command": "npx", "args": ["tsx", "/abs/path/to/mute-the-volume/src/stdio.ts"] }
   }
 }
 ```
 
 The stdio entry also starts the editor on :3333 (or shares it with an already-running `npm start`: both watch the same `data/` directory).
 
-**claude.ai / ChatGPT connectors** need a public HTTPS URL. Expose the server with a tunnel (`cloudflared tunnel --url http://localhost:3333`, `ngrok http 3333`) and set `OPENCAROUSEL_URL` to that address so editor links resolve. There's no auth yet — don't leave a tunnel open.
+**claude.ai / ChatGPT connectors** need a public HTTPS URL. Expose the server with a tunnel (`cloudflared tunnel --url http://localhost:3333`, `ngrok http 3333`) and set `MUTE_URL` to that address so editor links resolve. There's no auth yet — don't leave a tunnel open.
 
 Then ask:
 
-> Use OpenCarousel to make a 7-slide TikTok slideshow about why my app beats spreadsheets. Render it and show me before you say it's done.
+> Use Mute the Volume to make a 7-slide TikTok slideshow about why my app beats spreadsheets. Render it and show me before you say it's done.
 
 ## MCP tools
 
@@ -75,15 +75,15 @@ Then ask:
 - **TikTok-native text**: `background_style: "lines"` draws a rounded box behind each wrapped line, like TikTok's in-app text tool. Classic white-with-outline captions use `stroke`/`shadow`.
 - **Image packs** (`src/library.ts`): photos grouped by aesthetic (Cozy Indoor, Dark and Moody, Gym…) in `data/library/<pack>/`. One pack per slideshow keeps every slide looking like the same post, which is the TikTok slideshow look. `npm run seed` builds 8 starter packs locally; images live in your local `data/`, never in the repo (a takedown notice on a repo disables the whole repo). Drop your own photos in with the editor's Library tab or `add_to_pack { folder }`.
 - **Images**: any URL, upload, or `search_images` result. Everything is normalized with sharp (WebP/AVIF, EXIF rotation, max 2160px) and cached in `data/cache`, so slides keep rendering if a source disappears.
-- **Storage**: JSON files in `data/` (override with `OPENCAROUSEL_DATA`). Swap `src/store.ts` for Postgres/SQLite when you need multi-user.
+- **Storage**: JSON files in `data/` (override with `MUTE_DATA`). Swap `src/store.ts` for Postgres/SQLite when you need multi-user.
 
 ## Config
 
 | env | default |
 | --- | --- |
 | `PORT` | `3333` |
-| `OPENCAROUSEL_URL` | `http://localhost:$PORT`, the public base used in links |
-| `OPENCAROUSEL_DATA` | `./data` |
+| `MUTE_URL` | `http://localhost:$PORT`, the public base used in links |
+| `MUTE_DATA` | `./data` |
 | *(none)* | **No keys needed.** Image search uses DuckDuckGo images by default (the whole web, Pinterest included). It's unofficial, so if it's rate-limited or breaks, search falls back to the next source |
 | `SERPER_API_KEY` | optional, Google Images (whole web incl. Pinterest), best for the TikTok look. Free credits at serper.dev |
 | `BRAVE_API_KEY` | optional, Brave image search. Free tier at brave.com/search/api |

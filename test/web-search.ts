@@ -5,8 +5,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const dir = mkdtempSync(join(tmpdir(), "opencarousel-web-test-"));
-process.env.OPENCAROUSEL_DATA = dir;
+const dir = mkdtempSync(join(tmpdir(), "mute-the-volume-web-test-"));
+process.env.MUTE_DATA = dir;
 process.env.IMAGE_SOURCES ??= "web"; // test the keyless provider on its own
 
 const { searchImages } = await import("../src/images.js");

@@ -177,9 +177,9 @@ export function startHttp(port = Number(process.env.PORT ?? 3333)) {
     });
   });
   server.on("error", (e: NodeJS.ErrnoException) => {
-    if (e.code === "EADDRINUSE") console.error(`[opencarousel] port ${port} in use; editor not started (another instance is probably serving it)`);
+    if (e.code === "EADDRINUSE") console.error(`[mute-the-volume] port ${port} in use; editor not started (another instance is probably serving it)`);
     else console.error(e);
   });
-  server.listen(port, () => console.error(`[opencarousel] editor ${PUBLIC_URL()}  ·  MCP ${PUBLIC_URL()}/mcp`));
+  server.listen(port, () => console.error(`[mute-the-volume] editor ${PUBLIC_URL()}  ·  MCP ${PUBLIC_URL()}/mcp`));
   return server;
 }
