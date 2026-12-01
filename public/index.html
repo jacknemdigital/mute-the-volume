@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenCarousel</title>
+<link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">OpenCarousel</a>
+  <span id="docTitle" contenteditable="true" spellcheck="false" hidden></span>
+  <span id="live" class="live" hidden>● agent editing</span>
+  <div class="spacer"></div>
+  <button id="btnConnect">Connect your agent</button>
+  <a id="btnDownload" class="btn" hidden>Download</a>
+</header>
+
+<main id="home" hidden>
+  <section class="new">
+    <h2>New slideshow</h2>
+    <div class="row">
+      <label>Format <select id="newFormat"><option value="tiktok">TikTok 9:16</option><option value="instagram">Instagram 4:5</option></select></label>
+    </div>
+    <div id="templates" class="templates"></div>
+  </section>
+  <section>
+    <h2>Your slideshows</h2>
+    <div id="list" class="list"></div>
+  </section>
+</main>
+
+<main id="editor" hidden>
+  <aside class="slides">
+    <div id="thumbs"></div>
+    <button id="addSlide">+ Slide</button>
+  </aside>
+  <section class="stage-wrap">
+    <div class="stage-toolbar">
+      <button data-add="text">Text</button>
+      <button data-add="image">Image</button>
+      <button data-add="shape">Shape</button>
+      <button data-add="fade">Fade</button>
+      <span class="sep"></span>
+      <button id="shuffleStyle" title="Random text style for the whole deck">🎲 Shuffle style</button>
+      <span class="sep"></span>
+      <button id="dupSlide">Duplicate slide</button>
+      <button id="delSlide" class="danger">Delete slide</button>
+    </div>
+    <div id="stage" class="stage"><img id="stageImg" alt="" /><div id="overlay"></div></div>
+    <div id="issues" class="issues"></div>
+  </section>
+  <aside class="panel">
+    <h3>Layers</h3>
+    <div id="layers"></div>
+    <h3 id="propsTitle">Background</h3>
+    <form id="props" autocomplete="off"></form>
+  </aside>
+</main>
+
+<dialog id="imgSearch" class="wide">
+  <div class="tabs"><button data-tab="lib" class="on">Library</button><button data-tab="web">Search photos</button>
+    <span class="spacer"></span>
+    <select id="imgAs"><option value="background">Use as background</option><option value="layer">Use as layer</option></select></div>
+
+  <section id="tabLib">
+    <div class="imgbar">
+      <select id="packSel"></select>
+      <button id="packApply" title="Random photo from this pack on every slide, no repeats">Apply pack to all slides</button>
+      <label class="btn">Upload<input id="packUpload" type="file" multiple accept="image/*" hidden></label>
+      <button id="packNew">New pack</button>
+    </div>
+    <div class="imgbar">
+      <input id="packQuery" placeholder="Fill this pack from photo search, e.g. cozy bedroom fairy lights" />
+      <button id="packFill">Add 10</button>
+    </div>
+    <div id="packGrid" class="imgres"></div>
+  </section>
+
+  <section id="tabWeb" hidden>
+    <form id="imgForm" class="imgbar">
+      <input id="imgQuery" placeholder="Search photos, e.g. woman running at sunrise" />
+      <select id="imgOrient"><option value="portrait">Portrait</option><option value="square">Square</option><option value="landscape">Landscape</option><option value="any">Any</option></select>
+      <button>Search</button>
+    </form>
+    <div id="imgResults" class="imgres"></div>
+  </section>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="connect">
+  <h2>Connect your agent</h2>
+  <p>MCP endpoint:</p>
+  <code id="mcpUrl"></code>
+  <h4>Claude Code</h4>
+  <pre id="snipClaudeCode"></pre>
+  <h4>Claude (web / desktop)</h4>
+  <p>Settings → Connectors → Add custom connector → paste the URL above. (Needs a public URL — see README for tunnelling.)</p>
+  <h4>Cursor / Codex / any stdio client</h4>
+  <pre id="snipStdio"></pre>
+  <p>Then ask: <em>“Use OpenCarousel to make a TikTok slideshow about my product. Render it and show me before you say it's done.”</em></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
